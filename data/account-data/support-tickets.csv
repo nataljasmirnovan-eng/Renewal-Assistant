@@ -1,0 +1,25 @@
+ticket,account_id,opened,closed,priority,category,subject,status,csat
+T-1041,NHL,2026-02-11,2026-02-12,P3,How-to,How to schedule a weekly depot report by email,Closed,5
+T-1187,NHL,2026-05-06,2026-05-08,P2,Integration,Nightly import from the warehouse system failing,Closed,4
+T-1322,NHL,2026-09-15,2026-09-22,P3,Feature request,Request: route-level cost dashboard for the new Bremen site,Closed,4
+T-1418,NHL,2026-11-24,,P3,Commercial,Asks whether 20 more users can be added for the Bremen site,Open,
+T-1052,BHP,2026-02-19,2026-02-19,P3,How-to,Setting up role-based access for clinic managers,Closed,5
+T-1203,BHP,2026-05-14,2026-05-15,P2,Data,Patient-volume forecast shows wrong week numbering,Closed,4
+T-1290,BHP,2026-08-03,2026-08-03,P3,Training,Booked the annual on-site training day (October),Closed,5
+T-1377,BHP,2026-10-21,2026-10-22,P3,Commercial,User limit almost reached: asks for a quote for 20 extra users,Closed,5
+T-1065,CRG,2026-01-27,2026-01-29,P3,Billing,PO number needed for the February invoice,Closed,3
+T-1098,CRG,2026-03-09,2026-03-20,P2,Billing,Invoice INV-2026-0212 on hold: amount exceeds PO CRG-PO-77412,Closed,2
+T-1101,CRG,2026-03-23,,P2,Billing,"Short payment of USD 6,566.25 on INV-2026-0212; AP asks for PO change order",Open,
+T-1256,CRG,2026-06-30,2026-07-02,P2,Integration,E-commerce order feed not loading after the e-commerce platform change,Closed,3
+T-1340,CRG,2026-09-29,2026-09-30,P3,How-to,Training request for 40 new e-commerce users,Closed,4
+T-1301,VEN,2026-09-12,2026-09-12,P1,Outage,Platform unavailable (INC-26-0912),Closed,1
+T-1310,VEN,2026-09-27,2026-09-27,P1,Outage,Dashboards and API down (INC-26-0927),Closed,2
+T-1312,VEN,2026-10-14,2026-10-15,P3,Commercial,Service credit claim for September 2026,Closed,3
+T-1355,VEN,2026-10-19,2026-10-19,P1,Outage,Platform unavailable again (INC-26-1019),Closed,1
+T-1360,VEN,2026-10-20,,P2,Escalation,Executive escalation: root-cause analysis requested by the CDO,Open,
+T-1402,VEN,2026-11-14,2026-11-14,P2,Outage,Forecasting and imports unavailable (INC-26-1114),Closed,2
+T-1405,VEN,2026-11-20,,P3,Commercial,Service credit claim for October 2026 (letter of 20.11.2026),Open,
+T-1112,KLB,2026-03-04,2026-03-10,P2,Onboarding,SSO login fails for teachers' accounts,Closed,3
+T-1145,KLB,2026-04-08,2026-04-15,P3,Onboarding,Need help building course-completion dashboards,Closed,3
+T-1240,KLB,2026-06-22,2026-06-29,P3,How-to,Exports to the learning platform are slow,Closed,2
+T-1388,KLB,2026-11-02,,P3,Commercial,Asks what next year's price will be and whether fewer users are possible,Open,

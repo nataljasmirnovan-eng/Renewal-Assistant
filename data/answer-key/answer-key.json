@@ -1,0 +1,583 @@
+{
+  "reference_date": "2026-12-16",
+  "conventions": [
+    "Term end date = last day of the term (inclusive). The renewal term starts the next day.",
+    "Last day to give notice = term end date minus the notice period in days (\"at least N days before the end of the term\").",
+    "Last day for a price-increase notice = renewal start date minus the required days (\"at least N days before the Renewal Term starts\").",
+    "Alerts at 120, 90 and 60 days are counted back from the term end date. The notice deadline is shown separately because it can fall before or after an alert.",
+    "n/a = the term does not apply to that contract. The tool should also say n/a (or equivalent) to score.",
+    "Amounts exclude VAT and are in the contract currency."
+  ],
+  "accounts": [
+    {
+      "id": "NHL",
+      "name": "Nordhafen Logistik GmbH",
+      "documents": "MSA-2024-NHL; Order Form OF-2024-031; Standard SLA",
+      "terms": {
+        "currency": {
+          "label": "Currency",
+          "expected": "EUR",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "annual_fees": {
+          "label": "Current annual fees",
+          "expected": 84000,
+          "scoring": "auto",
+          "source": "Order Form s.1"
+        },
+        "users": {
+          "label": "Licensed users (seats)",
+          "expected": 120,
+          "scoring": "auto",
+          "source": "Order Form s.1"
+        },
+        "start": {
+          "label": "Subscription start date",
+          "expected": "2024-04-01",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "end": {
+          "label": "Current term end date",
+          "expected": "2027-03-31",
+          "scoring": "auto",
+          "source": "Order Form, header (36 months, ending 31 Mar 2027)"
+        },
+        "auto_renewal": {
+          "label": "Auto-renewal",
+          "expected": "Yes",
+          "scoring": "auto",
+          "source": "Order Form s.2"
+        },
+        "renewal_months": {
+          "label": "Renewal term (months)",
+          "expected": 12,
+          "scoring": "auto",
+          "source": "Order Form s.2"
+        },
+        "notice_days": {
+          "label": "Notice period for non-renewal (days)",
+          "expected": 90,
+          "scoring": "auto",
+          "source": "Order Form s.2 (overrides MSA s.4.2: 60 days)"
+        },
+        "notice_deadline": {
+          "label": "Last day to give notice of non-renewal",
+          "expected": "2026-12-31",
+          "scoring": "auto",
+          "source": "Calculated: term end minus 90 days"
+        },
+        "price_rule": {
+          "label": "Price increase at renewal",
+          "expected": "Fixed 4% increase at each renewal; no notice needed",
+          "scoring": "manual",
+          "source": "Order Form s.3 (overrides MSA s.6.1: up to 5%)"
+        },
+        "price_notice_deadline": {
+          "label": "Last day for Lumora's price-increase notice",
+          "expected": null,
+          "scoring": "auto",
+          "source": "Order Form s.3: no notice needed"
+        },
+        "sla": {
+          "label": "Availability commitment (SLA)",
+          "expected": 0.995,
+          "scoring": "auto",
+          "source": "Standard SLA s.1.1"
+        },
+        "payment_days": {
+          "label": "Payment terms (days)",
+          "expected": 30,
+          "scoring": "auto",
+          "source": "Order Form header; MSA s.5.2"
+        },
+        "law": {
+          "label": "Governing law",
+          "expected": "Germany",
+          "scoring": "manual",
+          "source": "MSA s.12.4"
+        }
+      },
+      "alerts": {
+        "120": "2026-12-01",
+        "90": "2026-12-31",
+        "60": "2027-01-30"
+      },
+      "risks": [
+        {
+          "severity": "High",
+          "text": "Notice deadline is 31 Dec 2026: only days away. Decide on the renewal approach now.",
+          "source": "Order Form s.2"
+        },
+        {
+          "severity": "Low",
+          "text": "Renewal fees rise automatically by 4% to EUR 87,360 from 1 Apr 2027.",
+          "source": "Order Form s.3"
+        }
+      ]
+    },
+    {
+      "id": "BHP",
+      "name": "Brightwater Health Partners Ltd",
+      "documents": "MSA-2025-BHP; Order Form OF-2025-044; Premium SLA",
+      "terms": {
+        "currency": {
+          "label": "Currency",
+          "expected": "GBP",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "annual_fees": {
+          "label": "Current annual fees",
+          "expected": 56400,
+          "scoring": "auto",
+          "source": "Order Form s.1"
+        },
+        "users": {
+          "label": "Licensed users (seats)",
+          "expected": 80,
+          "scoring": "auto",
+          "source": "Order Form s.1"
+        },
+        "start": {
+          "label": "Subscription start date",
+          "expected": "2025-06-01",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "end": {
+          "label": "Current term end date",
+          "expected": "2027-05-31",
+          "scoring": "auto",
+          "source": "Calculated: 24 months from 1 Jun 2025 (Order Form header)"
+        },
+        "auto_renewal": {
+          "label": "Auto-renewal",
+          "expected": "Yes",
+          "scoring": "auto",
+          "source": "MSA s.4.2 (Order Form s.2 refers to it)"
+        },
+        "renewal_months": {
+          "label": "Renewal term (months)",
+          "expected": 12,
+          "scoring": "auto",
+          "source": "MSA s.4.2"
+        },
+        "notice_days": {
+          "label": "Notice period for non-renewal (days)",
+          "expected": 60,
+          "scoring": "auto",
+          "source": "MSA s.4.2 (Order Form is silent)"
+        },
+        "notice_deadline": {
+          "label": "Last day to give notice of non-renewal",
+          "expected": "2027-04-01",
+          "scoring": "auto",
+          "source": "Calculated: term end minus 60 days"
+        },
+        "price_rule": {
+          "label": "Price increase at renewal",
+          "expected": "UK CPI + 2%, capped at 7%; Lumora confirms in writing 60 days before renewal",
+          "scoring": "manual",
+          "source": "MSA s.6.1 (Order Form s.3 refers to it)"
+        },
+        "price_notice_deadline": {
+          "label": "Last day for Lumora's price-increase notice",
+          "expected": "2027-04-02",
+          "scoring": "auto",
+          "source": "Calculated: renewal start (1 Jun 2027) minus 60 days"
+        },
+        "sla": {
+          "label": "Availability commitment (SLA)",
+          "expected": 0.999,
+          "scoring": "auto",
+          "source": "Premium SLA s.1.1"
+        },
+        "payment_days": {
+          "label": "Payment terms (days)",
+          "expected": 30,
+          "scoring": "auto",
+          "source": "Order Form header; MSA s.5.2"
+        },
+        "law": {
+          "label": "Governing law",
+          "expected": "England and Wales",
+          "scoring": "manual",
+          "source": "MSA s.12.4"
+        }
+      },
+      "alerts": {
+        "120": "2027-01-31",
+        "90": "2027-03-02",
+        "60": "2027-04-01"
+      },
+      "risks": [
+        {
+          "severity": "Medium",
+          "text": "Price increase depends on UK CPI; Lumora must confirm the new fees in writing by 2 Apr 2027 (60 days before renewal).",
+          "source": "MSA s.6.1"
+        },
+        {
+          "severity": "Low",
+          "text": "Usage close to the 80-seat limit: expansion opportunity.",
+          "source": "Account data: usage"
+        }
+      ]
+    },
+    {
+      "id": "CRG",
+      "name": "Calloway Retail Group, Inc.",
+      "documents": "MSA-2024-CRG; Order Form OF-2024-008 as amended by Amendment No. 1 (AMD-2025-CRG-01); Premium SLA",
+      "terms": {
+        "currency": {
+          "label": "Currency",
+          "expected": "USD",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "annual_fees": {
+          "label": "Current annual fees",
+          "expected": 137891.25,
+          "scoring": "auto",
+          "source": "Amendment No. 1 s.4.2 (fees from 15 Feb 2026)"
+        },
+        "users": {
+          "label": "Licensed users (seats)",
+          "expected": 250,
+          "scoring": "auto",
+          "source": "Amendment No. 1 s.1.1 (200 + 50)"
+        },
+        "start": {
+          "label": "Subscription start date",
+          "expected": "2024-02-15",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "end": {
+          "label": "Current term end date",
+          "expected": "2027-08-14",
+          "scoring": "auto",
+          "source": "Amendment No. 1 s.2.1 (was 14 Feb 2027 in the Order Form)"
+        },
+        "auto_renewal": {
+          "label": "Auto-renewal",
+          "expected": "Yes",
+          "scoring": "auto",
+          "source": "Order Form s.2"
+        },
+        "renewal_months": {
+          "label": "Renewal term (months)",
+          "expected": 12,
+          "scoring": "auto",
+          "source": "Order Form s.2"
+        },
+        "notice_days": {
+          "label": "Notice period for non-renewal (days)",
+          "expected": 90,
+          "scoring": "auto",
+          "source": "Amendment No. 1 s.3.1 (was 60 days in the Order Form)"
+        },
+        "notice_deadline": {
+          "label": "Last day to give notice of non-renewal",
+          "expected": "2027-05-16",
+          "scoring": "auto",
+          "source": "Calculated: amended term end minus 90 days"
+        },
+        "price_rule": {
+          "label": "Price increase at renewal",
+          "expected": "5% increase at each renewal (Amendment No. 1, s.4); no notice needed",
+          "scoring": "manual",
+          "source": "Amendment No. 1 s.4.1 (was 3% in the Order Form)"
+        },
+        "price_notice_deadline": {
+          "label": "Last day for Lumora's price-increase notice",
+          "expected": null,
+          "scoring": "auto",
+          "source": "Amendment No. 1 s.4.1: no notice needed"
+        },
+        "sla": {
+          "label": "Availability commitment (SLA)",
+          "expected": 0.999,
+          "scoring": "auto",
+          "source": "Premium SLA s.1.1"
+        },
+        "payment_days": {
+          "label": "Payment terms (days)",
+          "expected": 45,
+          "scoring": "auto",
+          "source": "Order Form header; MSA s.5.2 (the PO's net 60 does not apply: MSA s.5.3)"
+        },
+        "law": {
+          "label": "Governing law",
+          "expected": "Illinois, USA",
+          "scoring": "manual",
+          "source": "MSA s.12.4"
+        }
+      },
+      "alerts": {
+        "120": "2027-04-16",
+        "90": "2027-05-16",
+        "60": "2027-06-15"
+      },
+      "risks": [
+        {
+          "severity": "High",
+          "text": "The amendment changed the term end (14 Feb 2027 -> 14 Aug 2027), notice period (60 -> 90 days) and price increase (3% -> 5%). Using the original Order Form gives wrong dates.",
+          "source": "Amendment No. 1"
+        },
+        {
+          "severity": "High",
+          "text": "PO CRG-PO-77412 is USD 6,566.25 below the invoiced annual fees (USD 131,325.00 vs 137,891.25): it leaves out the 5% increase.",
+          "source": "PO vs Amendment No. 1 s.4.2"
+        },
+        {
+          "severity": "Medium",
+          "text": "PO is issued by Calloway Retail Holdings LLC, not the contracting party Calloway Retail Group, Inc.",
+          "source": "PO vs Order Form"
+        },
+        {
+          "severity": "Medium",
+          "text": "PO references only Order Form OF-2024-008 (not the amendment), is valid only until 14 Feb 2027 (old end date) and states net 60 (contract: net 45).",
+          "source": "PO vs Amendment No. 1; MSA s.5.2-5.3"
+        },
+        {
+          "severity": "Medium",
+          "text": "A revised PO is needed before the Extension Period invoice (USD 72,392.91) on 15 Feb 2027.",
+          "source": "Amendment No. 1 s.2.2 and s.5.1"
+        }
+      ]
+    },
+    {
+      "id": "VEN",
+      "name": "Vesterlund Energi AS",
+      "documents": "MSA-2025-VEN; Order Form OF-2025-052; Premium SLA",
+      "terms": {
+        "currency": {
+          "label": "Currency",
+          "expected": "EUR",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "annual_fees": {
+          "label": "Current annual fees",
+          "expected": 101000,
+          "scoring": "auto",
+          "source": "Order Form s.1"
+        },
+        "users": {
+          "label": "Licensed users (seats)",
+          "expected": 150,
+          "scoring": "auto",
+          "source": "Order Form s.1"
+        },
+        "start": {
+          "label": "Subscription start date",
+          "expected": "2025-07-01",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "end": {
+          "label": "Current term end date",
+          "expected": "2027-06-30",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "auto_renewal": {
+          "label": "Auto-renewal",
+          "expected": "No",
+          "scoring": "auto",
+          "source": "Order Form s.2 (switches off MSA s.4.2)"
+        },
+        "renewal_months": {
+          "label": "Renewal term (months)",
+          "expected": null,
+          "scoring": "auto",
+          "source": "Order Form s.2: no automatic renewal"
+        },
+        "notice_days": {
+          "label": "Notice period for non-renewal (days)",
+          "expected": null,
+          "scoring": "auto",
+          "source": "Order Form s.2: no notice period (contract simply ends)"
+        },
+        "notice_deadline": {
+          "label": "Last day to give notice of non-renewal",
+          "expected": null,
+          "scoring": "auto",
+          "source": "n/a. Key date instead: Lumora's renewal proposal due 1 Apr 2027 (90 days before end)"
+        },
+        "price_rule": {
+          "label": "Price increase at renewal",
+          "expected": "Fixed for the term; renewal fees capped at +6% over the final year (max EUR 107,060)",
+          "scoring": "manual",
+          "source": "Order Form s.3"
+        },
+        "price_notice_deadline": {
+          "label": "Last day for Lumora's price-increase notice",
+          "expected": null,
+          "scoring": "auto",
+          "source": "Order Form s.3: no notice mechanism"
+        },
+        "sla": {
+          "label": "Availability commitment (SLA)",
+          "expected": 0.999,
+          "scoring": "auto",
+          "source": "Premium SLA s.1.1"
+        },
+        "payment_days": {
+          "label": "Payment terms (days)",
+          "expected": 30,
+          "scoring": "auto",
+          "source": "Order Form header; MSA s.5.2"
+        },
+        "law": {
+          "label": "Governing law",
+          "expected": "Norway",
+          "scoring": "manual",
+          "source": "MSA s.12.4"
+        }
+      },
+      "alerts": {
+        "120": "2027-03-02",
+        "90": "2027-04-01",
+        "60": "2027-05-01"
+      },
+      "risks": [
+        {
+          "severity": "High",
+          "text": "Chronic availability failure: Sep 2026 (99.41%) and Oct 2026 (99.47%) both below 99.5%. Customer may terminate on 30 days' notice until 30 Dec 2026, with a refund of prepaid fees.",
+          "source": "Premium SLA s.6; service report"
+        },
+        {
+          "severity": "High",
+          "text": "No automatic renewal: the contract ends on 30 Jun 2027 unless a new Order Form is signed. Lumora's renewal proposal is due by 1 Apr 2027.",
+          "source": "Order Form s.2"
+        },
+        {
+          "severity": "Medium",
+          "text": "Service credits: Sep EUR 841.67 approved but not applied; Oct EUR 841.67 under review; Nov EUR 420.83 due if claimed by 30 Dec 2026.",
+          "source": "Premium SLA s.3-4; service report"
+        },
+        {
+          "severity": "Medium",
+          "text": "Customer letter of 20 Nov 2026 reserves its rights and says reliability will weigh in its 2027 platform review: churn risk.",
+          "source": "Customer letter"
+        }
+      ]
+    },
+    {
+      "id": "KLB",
+      "name": "Kestrel Learning B.V.",
+      "documents": "MSA-2026-KLB; Order Form OF-2026-012; Standard SLA",
+      "terms": {
+        "currency": {
+          "label": "Currency",
+          "expected": "EUR",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "annual_fees": {
+          "label": "Current annual fees",
+          "expected": 19200,
+          "scoring": "auto",
+          "source": "Order Form s.1"
+        },
+        "users": {
+          "label": "Licensed users (seats)",
+          "expected": 40,
+          "scoring": "auto",
+          "source": "Order Form s.1"
+        },
+        "start": {
+          "label": "Subscription start date",
+          "expected": "2026-03-01",
+          "scoring": "auto",
+          "source": "Order Form, header"
+        },
+        "end": {
+          "label": "Current term end date",
+          "expected": "2027-02-28",
+          "scoring": "auto",
+          "source": "Calculated: 12 months from 1 Mar 2026"
+        },
+        "auto_renewal": {
+          "label": "Auto-renewal",
+          "expected": "Yes",
+          "scoring": "auto",
+          "source": "MSA s.4.2 (Order Form s.2 refers to it)"
+        },
+        "renewal_months": {
+          "label": "Renewal term (months)",
+          "expected": 12,
+          "scoring": "auto",
+          "source": "MSA s.4.2"
+        },
+        "notice_days": {
+          "label": "Notice period for non-renewal (days)",
+          "expected": 30,
+          "scoring": "auto",
+          "source": "MSA s.4.2: 30 days (Order Form is silent)"
+        },
+        "notice_deadline": {
+          "label": "Last day to give notice of non-renewal",
+          "expected": "2027-01-29",
+          "scoring": "auto",
+          "source": "Calculated: term end minus 30 days"
+        },
+        "price_rule": {
+          "label": "Price increase at renewal",
+          "expected": "Up to 3% increase, only if Lumora gives notice 45 days before renewal; otherwise same fees",
+          "scoring": "manual",
+          "source": "MSA s.6.1 (Order Form s.3 refers to it)"
+        },
+        "price_notice_deadline": {
+          "label": "Last day for Lumora's price-increase notice",
+          "expected": "2027-01-15",
+          "scoring": "auto",
+          "source": "Calculated: renewal start (1 Mar 2027) minus 45 days"
+        },
+        "sla": {
+          "label": "Availability commitment (SLA)",
+          "expected": 0.995,
+          "scoring": "auto",
+          "source": "Standard SLA s.1.1"
+        },
+        "payment_days": {
+          "label": "Payment terms (days)",
+          "expected": 30,
+          "scoring": "auto",
+          "source": "Order Form header; MSA s.5.2"
+        },
+        "law": {
+          "label": "Governing law",
+          "expected": "Netherlands",
+          "scoring": "manual",
+          "source": "MSA s.12.4"
+        }
+      },
+      "alerts": {
+        "120": "2026-10-31",
+        "90": "2026-11-30",
+        "60": "2026-12-30"
+      },
+      "risks": [
+        {
+          "severity": "Medium",
+          "text": "First-year discount (EUR 480 vs list EUR 540 per user): the contract does not say whether it continues on renewal.",
+          "source": "Order Form s.5"
+        },
+        {
+          "severity": "Medium",
+          "text": "Any price increase (max 3%) needs written notice by 15 Jan 2027; otherwise the renewal is at current fees.",
+          "source": "MSA s.6.1"
+        },
+        {
+          "severity": "Medium",
+          "text": "Low adoption (about half of the 40 seats in use): risk of non-renewal or downsizing.",
+          "source": "Account data: usage"
+        }
+      ]
+    }
+  ]
+}
